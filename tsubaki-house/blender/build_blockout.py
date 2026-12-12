@@ -200,15 +200,15 @@ def build(cols):
 
     # VIPの間仕切り（右側と奥側）
     vp = zone("vip")
-    for n, r in {"vip_part_right": (vp[1] - tw, vp[1], vp[2], vp[3] - gap),
+    for n, r in {"vip_part_right": (vp[1] - tw, vp[1], vp[2], vp[3] - tw - gap),
                  "vip_part_back": (vp[0], vp[1], vp[3] - tw, vp[3])}.items():
         box(n, vis, *r, 0, H["vip_partition"], m_furn)
         box("col_" + n, colc, *r, 0, H["vip_partition"], m_col)
 
     # 厨房（壁で囲む。入口は開口）
     kt = zone("kitchen")
-    box("kitchen_wall_left", vis, kt[0], kt[0] + tw, kt[2] + gap, kt[3], 0, H["kitchen_wall"], m_wall)
-    box("col_kitchen_wall_left", colc, kt[0], kt[0] + tw, kt[2] + gap, kt[3], 0, H["kitchen_wall"], m_col)
+    box("kitchen_wall_left", vis, kt[0], kt[0] + tw, kt[2] + tw + gap, kt[3], 0, H["kitchen_wall"], m_wall)
+    box("col_kitchen_wall_left", colc, kt[0], kt[0] + tw, kt[2] + tw + gap, kt[3], 0, H["kitchen_wall"], m_col)
     box("kitchen_wall_bottom", vis, kt[0], kt[1], kt[2], kt[2] + tw, 0, H["kitchen_wall"], m_wall)
     box("col_kitchen_wall_bottom", colc, kt[0], kt[1], kt[2], kt[2] + tw, 0, H["kitchen_wall"], m_col)
 
