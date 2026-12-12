@@ -266,13 +266,6 @@
       "need": "main_walkway"
     },
     {
-      "name": "booth front: dance floor ↔ DJ console",
-      "a": "dance_floor",
-      "b": "dj_console",
-      "axis": "x",
-      "need": "main_walkway"
-    },
-    {
       "name": "front: bottom seats ↔ bar counter",
       "a": "seat_bottom_2",
       "b": "bar_counter",
@@ -358,5 +351,6 @@
       "vertical": false,
       "texture": "textures/logo/logo_card.png"
     }
-  }
+  },
+  "dj_booth_note": "ユーザーの記憶（2026-12-12）：DJブースの前に通路はなく、ダンスフロアから直接ブースに顔を入れて曲をリクエストした。体験記の『右側を迂回してブース前を通る』とは食い違うが、記憶を優先。ブース前は動線チェックの対象外。"
 }
