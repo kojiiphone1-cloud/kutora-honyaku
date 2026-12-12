@@ -155,22 +155,22 @@
       545
     ],
     "seat_left_1": [
-      48,
-      92,
-      260,
-      295
+      9,
+      67,
+      258,
+      310
     ],
     "seat_left_2": [
-      48,
-      92,
-      325,
-      360
+      9,
+      67,
+      330,
+      382
     ],
     "seat_left_3": [
-      48,
-      92,
-      405,
-      440
+      9,
+      67,
+      400,
+      452
     ]
   },
   "round_tables_px": [
@@ -228,8 +228,8 @@
     ]
   },
   "heights_m": {
-    "_status": "pending: placeholders only, NOT photo estimates. Replace after review.",
     "visual_ceiling": 3.0,
+    "louver_ceiling": 2.4,
     "dance_floor_raise": 0.0,
     "bar_counter": 1.05,
     "back_bar": 2.0,
@@ -237,10 +237,13 @@
     "dj_console": 0.95,
     "cafe_counter": 1.0,
     "reception": 1.05,
+    "locker_door": 0.3,
     "lockers": 1.8,
     "billiards": 0.8,
     "soccer_game": 0.9,
     "seat": 0.8,
+    "sofa_seat": 0.42,
+    "box_table": 0.7,
     "pa": 1.6,
     "round_table": 1.05,
     "stool": 0.7,
@@ -287,7 +290,7 @@
       "need": "aisle"
     },
     {
-      "name": "left seats ↔ dance floor",
+      "name": "left box seats ↔ dance floor",
       "a": "seat_left_2",
       "b": "dance_floor",
       "axis": "x",
@@ -352,5 +355,36 @@
       "texture": "textures/logo/logo_card.png"
     }
   },
-  "dj_booth_note": "ユーザーの記憶（2026-12-12）：DJブースの前に通路はなく、ダンスフロアから直接ブースに顔を入れて曲をリクエストした。体験記の『右側を迂回してブース前を通る』とは食い違うが、記憶を優先。ブース前は動線チェックの対象外。"
+  "dj_booth_note": "ユーザーの記憶（2026-12-12）：DJブースの前に通路はなく、ダンスフロアから直接ブースに顔を入れて曲をリクエストした。体験記の『右側を迂回してブース前を通る』とは食い違うが、記憶を優先。ブース前は動線チェックの対象外。",
+  "box_seat_zones": [
+    "seat_left_1",
+    "seat_left_2",
+    "seat_left_3"
+  ],
+  "box_seat_note": "ユーザーの記憶（2026-12-12）：左側の客席とダンスフロアの間は狭いが、人がすれ違えるくらいの通路はあった。席はボックス席で、通路側には席がなかった。→ 壁際にボックス席（ベンチ2つが向かい合い、間にテーブル）を置き、ダンスフロアとの間に1.2m以上の通路を取る。",
+  "heights_status": {
+    "_legend": "確定(中)=写真推定・確かさ中、ユーザー承認済み 2026-12-12 / 仮=一般的な寸法で仮に埋めた値（不明・確かさ低の項目）。資料が見つかれば差し替える",
+    "visual_ceiling": "仮（ダンスフロア上。写真では不明）",
+    "louver_ceiling": "確定(中)：写真推定2.1〜2.4mの上限。見た目だけで当たり判定なし。歩行用の天井は design_clearance_m.collision_ceiling",
+    "dance_floor_raise": "仮（段差は不明。段差を付けない）",
+    "bar_counter": "仮",
+    "back_bar": "仮",
+    "dj_booth_wall": "仮",
+    "dj_console": "仮",
+    "cafe_counter": "仮",
+    "reception": "仮",
+    "locker_door": "確定(中)：p05",
+    "lockers": "仮（扉0.3m×6段。全体の高さは写真では不明）",
+    "billiards": "仮",
+    "soccer_game": "仮",
+    "seat": "仮（ソファ・ボックス席の背もたれ）",
+    "sofa_seat": "仮",
+    "box_table": "仮",
+    "pa": "仮",
+    "round_table": "確定(中)：写真推定1.0〜1.1mの中央",
+    "stool": "仮（写真推定0.65〜0.75m・確かさ低）",
+    "vip_partition": "仮",
+    "kitchen_wall": "仮"
+  },
+  "dance_floor_note": "見取り図どおり（17.2×8.7m）を仮に採用。DJブース前は通路なし、左側はボックス席を壁際に寄せたので、15×8mに縮めなくても動線の幅が足りる。必要なら dance_floor_mode を cautious に。"
 }

@@ -161,11 +161,31 @@ def build(cols):
         ("reception", "reception", m_furn), ("lockers", "lockers", m_chrome),
         ("billiards", "billiards", m_furn), ("soccer_game", "soccer_game", m_furn),
     ]
-    items += [(k, "seat", m_furn) for k in P["zones_px"] if k.startswith("seat_")]
+    boxes = set(P.get("box_seat_zones", []))
+    items += [(k, "seat", m_furn) for k in P["zones_px"] if k.startswith("seat_") and k not in boxes]
     for z, hk, m in items:
         r = zone(z)
         box(z, vis, *r, 0, H[hk], m)
         box("col_" + z, colc, *r, 0, H[hk], m_col)
+
+    # ボックス席：向かい合うベンチ2つ＋間のテーブル（通路側には席なし）
+    m_sofa = mat("M_sofa_TBD", (0.45, 0.08, 0.1, 1))
+    for z in sorted(boxes):
+        r = zone(z)
+        bd = 0.55  # ベンチの奥行き（仮）
+        box(z + "_bench_a", vis, r[0], r[1], r[2], r[2] + bd, 0, H["seat"], m_sofa)
+        box(z + "_bench_b", vis, r[0], r[1], r[3] - bd, r[3], 0, H["seat"], m_sofa)
+        cy = (r[2] + r[3]) / 2
+        box(z + "_table", vis, r[0], r[1] - 0.25, cy - 0.3, cy + 0.3, 0, H["box_table"], m_furn)
+        box("col_" + z, colc, *r, 0, H["seat"], m_col)
+
+    # 周りのルーバー天井（見た目だけ。ダンスフロアの上は開ける。当たり判定なし）
+    m_louver = mat("M_louver_ceiling_TBD", (0.55, 0.42, 0.28, 1))
+    lz = H["louver_ceiling"]
+    for n, r in {"louver_front": (0, W, 0, df[2]), "louver_back": (0, W, df[3], D),
+                 "louver_left": (0, df[0], df[2], df[3]), "louver_right": (df[1], W, df[2], df[3])}.items():
+        ob = box(n, vis, *r, lz, lz + 0.05, m_louver)
+        ob.hide_viewport = False
 
     # DJブース：腰壁（フロア側を除く3方向）＋入口の開口
     bx = zone("dj_booth"); tw = 0.1
@@ -289,7 +309,7 @@ def build_ref(cols):
 
 def clearance_report(out):
     lines = ["# 動線の幅チェック（自動生成）", "",
-             f"dance_floor_mode = `{P.get('dance_floor_mode')}`。寸法は params.json の値（確認待ちの推定値）から計算した。", "",
+             f"dance_floor_mode = `{P.get('dance_floor_mode')}`。寸法は params.json の値（確認済みの推定値と仮の値）から計算した。", "",
              "| 区間 | 実際の幅 | 必要な幅 | 判定 |", "|---|---|---|---|"]
     ng = 0
     for g in P["main_route_gaps"]:
@@ -302,7 +322,7 @@ def clearance_report(out):
         ok = gap >= need
         ng += 0 if ok else 1
         lines.append(f"| {g['name']} | {gap:.2f}m | {need:.2f}m（{g['need']}） | {'OK' if ok else '**不足**'} |")
-    lines += ["", f"不足：{ng}か所。不足している区間は、確認が済んだら家具を動かすか、ゾーンを縮めて調整する（production-spec.md 3：歩けることを優先）。"]
+    lines += ["", f"不足：{ng}か所。不足している区間があれば、家具を動かすかゾーンを縮めて調整する（production-spec.md 3：歩けることを優先）。"]
     with open(os.path.join(out, "clearance_report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     return ng
@@ -332,7 +352,12 @@ def render_top(out):
     cols = bpy.data.collections
     cols["REF"].hide_render = True
     cols["COL_collision"].hide_render = True
+    hidden = [ob for ob in bpy.data.objects if ob.name.startswith("louver_")]
+    for ob in hidden:
+        ob.hide_render = True
     bpy.ops.render.render(write_still=True)
+    for ob in hidden:
+        ob.hide_render = False
 
 
 def main():
