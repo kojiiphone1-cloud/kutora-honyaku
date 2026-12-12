@@ -307,6 +307,16 @@ def build_ref(cols):
     ob.hide_render = True
 
 
+def build_markers(cols):
+    """Unity側でSpawnPointを置くための目印（空のオブジェクト）"""
+    sp = P["spawn_m"]
+    for name, key in (("SPAWN_entrance", "entrance"), ("SPAWN_look", "look_at")):
+        ob = bpy.data.objects.new(name, None)
+        ob.empty_display_type = "ARROWS"
+        ob.location = sp[key]
+        cols["COL_visual"].objects.link(ob)
+
+
 def clearance_report(out):
     lines = ["# 動線の幅チェック（自動生成）", "",
              f"dance_floor_mode = `{P.get('dance_floor_mode')}`。寸法は params.json の値（確認済みの推定値と仮の値）から計算した。", "",
@@ -367,6 +377,7 @@ def main():
     build(cols)
     build_logos(cols)
     build_ref(cols)
+    build_markers(cols)
     ng = clearance_report(out)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, "tsubaki_master.blend"))
     if export:
@@ -382,7 +393,12 @@ def main():
         bpy.ops.export_scene.fbx(
             filepath=os.path.join(ed, "tsubaki_cluster.fbx"), use_selection=True,
             apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y",
-            apply_unit_scale=True, object_types={"MESH"})
+            apply_unit_scale=True, object_types={"MESH", "EMPTY"})
+        # Unityに取り込む用のフォルダにも置く（リポジトリに入れる）
+        import shutil
+        ud = os.path.join(HERE, "..", "unity", "Assets", "Tsubaki")
+        os.makedirs(ud, exist_ok=True)
+        shutil.copy(os.path.join(ed, "tsubaki_cluster.fbx"), os.path.join(ud, "tsubaki_cluster.fbx"))
     if render:
         render_top(out)
     print(f"[tsubaki] W={W:.2f}m D={D:.2f}m objects={len(bpy.data.objects)} clearance_ng={ng} out={out}")
