@@ -1,0 +1,362 @@
+{
+  "_note": "1 Blender unit = 1 m. X = left→right of the floor plan, Y = front (counter side) → back (WC side), Z = up. Origin = front-left corner of the store outline. Plan rects are in pixels of references/p03_floorplan_blogger.jpg upscaled x3 (outline x 5..878, y 92..697, y grows downward). Values marked status 'pending' wait for review of photo-estimates.md; 'design' values come from production-spec.md section 3 and take priority over photo estimates.",
+  "plan": {
+    "outline_px": [
+      5,
+      878,
+      92,
+      697
+    ],
+    "m_per_px": 0.0345,
+    "status": "pending (photo-estimates.md A: 628 m2 fit, check = billiard table)"
+  },
+  "dance_floor_mode": "plan",
+  "dance_floor_cautious_m": [
+    15.0,
+    8.0
+  ],
+  "zones_px": {
+    "dance_floor": [
+      105,
+      603,
+      197,
+      450
+    ],
+    "pa_1": [
+      105,
+      155,
+      197,
+      255
+    ],
+    "pa_2": [
+      105,
+      155,
+      397,
+      460
+    ],
+    "vip": [
+      5,
+      178,
+      537,
+      697
+    ],
+    "bar_counter": [
+      213,
+      625,
+      620,
+      640
+    ],
+    "back_bar": [
+      213,
+      625,
+      680,
+      697
+    ],
+    "dj_booth": [
+      643,
+      790,
+      240,
+      470
+    ],
+    "dj_console": [
+      643,
+      672,
+      240,
+      470
+    ],
+    "cafe_counter": [
+      700,
+      780,
+      195,
+      220
+    ],
+    "kitchen": [
+      808,
+      878,
+      92,
+      240
+    ],
+    "reception": [
+      848,
+      878,
+      370,
+      470
+    ],
+    "lockers": [
+      845,
+      878,
+      545,
+      697
+    ],
+    "billiards": [
+      705,
+      750,
+      570,
+      640
+    ],
+    "soccer_game": [
+      300,
+      345,
+      512,
+      555
+    ],
+    "seat_top_1": [
+      180,
+      214,
+      145,
+      195
+    ],
+    "seat_top_2": [
+      248,
+      282,
+      145,
+      195
+    ],
+    "seat_top_3": [
+      318,
+      352,
+      145,
+      195
+    ],
+    "seat_top_4": [
+      393,
+      427,
+      145,
+      195
+    ],
+    "seat_top_5": [
+      473,
+      507,
+      145,
+      195
+    ],
+    "seat_top_6": [
+      551,
+      585,
+      145,
+      195
+    ],
+    "seat_bottom_1": [
+      398,
+      432,
+      495,
+      545
+    ],
+    "seat_bottom_2": [
+      468,
+      502,
+      495,
+      545
+    ],
+    "seat_bottom_3": [
+      543,
+      577,
+      495,
+      545
+    ],
+    "seat_left_1": [
+      48,
+      92,
+      260,
+      295
+    ],
+    "seat_left_2": [
+      48,
+      92,
+      325,
+      360
+    ],
+    "seat_left_3": [
+      48,
+      92,
+      405,
+      440
+    ]
+  },
+  "round_tables_px": [
+    [
+      50,
+      125
+    ],
+    [
+      97,
+      150
+    ],
+    [
+      45,
+      185
+    ],
+    [
+      670,
+      130
+    ],
+    [
+      655,
+      180
+    ]
+  ],
+  "stools_px": [
+    [
+      505,
+      612
+    ],
+    [
+      545,
+      612
+    ],
+    [
+      580,
+      612
+    ],
+    [
+      620,
+      612
+    ]
+  ],
+  "core_rooms_px": {
+    "wc_women": [
+      165,
+      250,
+      0,
+      92
+    ],
+    "wc_men": [
+      315,
+      400,
+      0,
+      92
+    ]
+  },
+  "heights_m": {
+    "_status": "pending: placeholders only, NOT photo estimates. Replace after review.",
+    "visual_ceiling": 3.0,
+    "dance_floor_raise": 0.0,
+    "bar_counter": 1.05,
+    "back_bar": 2.0,
+    "dj_booth_wall": 1.1,
+    "dj_console": 0.95,
+    "cafe_counter": 1.0,
+    "reception": 1.05,
+    "lockers": 1.8,
+    "billiards": 0.8,
+    "soccer_game": 0.9,
+    "seat": 0.8,
+    "pa": 1.6,
+    "round_table": 1.05,
+    "stool": 0.7,
+    "vip_partition": 1.2,
+    "kitchen_wall": 3.0
+  },
+  "design_clearance_m": {
+    "_status": "design (production-spec.md 3) - provisional until tested in a cluster test space",
+    "main_walkway": 1.8,
+    "aisle": 1.2,
+    "door_width": 1.2,
+    "door_height": 2.4,
+    "collision_ceiling": 2.6,
+    "hanging_bottom": 2.8,
+    "max_step": 0.15
+  },
+  "main_route_gaps": [
+    {
+      "name": "entrance: lockers ↔ billiards",
+      "a": "lockers",
+      "b": "billiards",
+      "axis": "x",
+      "need": "main_walkway"
+    },
+    {
+      "name": "booth front: dance floor ↔ DJ console",
+      "a": "dance_floor",
+      "b": "dj_console",
+      "axis": "x",
+      "need": "main_walkway"
+    },
+    {
+      "name": "front: bottom seats ↔ bar counter",
+      "a": "seat_bottom_2",
+      "b": "bar_counter",
+      "axis": "y",
+      "need": "main_walkway"
+    },
+    {
+      "name": "front: dance floor ↔ bottom seats",
+      "a": "dance_floor",
+      "b": "seat_bottom_2",
+      "axis": "y",
+      "need": "aisle"
+    },
+    {
+      "name": "VIP ↔ bar counter",
+      "a": "vip",
+      "b": "bar_counter",
+      "axis": "x",
+      "need": "aisle"
+    },
+    {
+      "name": "left seats ↔ dance floor",
+      "a": "seat_left_2",
+      "b": "dance_floor",
+      "axis": "x",
+      "need": "aisle"
+    },
+    {
+      "name": "booth ↔ reception",
+      "a": "dj_booth",
+      "b": "reception",
+      "axis": "x",
+      "need": "main_walkway"
+    },
+    {
+      "name": "billiards ↔ bar counter",
+      "a": "bar_counter",
+      "b": "billiards",
+      "axis": "x",
+      "need": "aisle"
+    }
+  ],
+  "logos": {
+    "logo_sign": {
+      "size_m": [
+        3.0,
+        0.75
+      ],
+      "pos_m": [
+        30.05,
+        12.0,
+        2.2
+      ],
+      "rot_z_deg": -90,
+      "vertical": true,
+      "texture": "textures/logo/logo_sign.png"
+    },
+    "logo_script": {
+      "size_m": [
+        2.0,
+        1.2
+      ],
+      "pos_m": [
+        12.0,
+        20.85,
+        2.2
+      ],
+      "rot_z_deg": 0,
+      "vertical": true,
+      "texture": "textures/logo/logo_script.png"
+    },
+    "logo_card": {
+      "size_m": [
+        0.09,
+        0.055
+      ],
+      "pos_m": [
+        29.6,
+        9.5,
+        1.052
+      ],
+      "rot_z_deg": 0,
+      "vertical": false,
+      "texture": "textures/logo/logo_card.png"
+    }
+  }
+}
